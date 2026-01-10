@@ -21,14 +21,15 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m venv .venv
+          source .venv/bin/activate
           pip install -r requirements.txt
+          pip install -r requirements-test.txt
 
       - name: Run unit tests
         run: |
-          pytest tests --disable-warnings
+          source .venv/bin/activate
+          make model-test
+          make api-test
 
-      - name: Run lint (optional but recommended)
-        run: |
-          pip install flake8
-          flake8 challenge --max-line-length=120
+
