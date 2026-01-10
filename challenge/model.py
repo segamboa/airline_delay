@@ -14,8 +14,8 @@ class DelayModel:
     def __init__(
         self
     ):
-        self._model = None # Model should be saved in this attribute.
-        self._preprocessor = None # Preprocessor should be saved in this attribute.
+        self._model = None 
+        self._preprocessor = None 
         self.is_fitted = False
 
     def preprocess(
